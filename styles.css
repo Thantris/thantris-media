@@ -326,8 +326,133 @@ footer > a:last-child { justify-self: end; color: var(--muted); text-decoration:
   padding-left: 4px;
 }
 
+.game-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 70px 24px 100px;
+  scroll-margin-top: 20px;
+}
+.game-section h2 { font-size: 52px; }
+.score-board {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 10px;
+  align-items: baseline;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}
+.score-board > strong { color: var(--accent); font-size: 32px; }
+.best-score { grid-column: 1 / -1; }
+.game-shell {
+  border: 1px solid #27272a;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #101012;
+}
+.game-toolbar {
+  min-height: 68px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #27272a;
+}
+.game-toolbar label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.game-toolbar select {
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  padding: 9px 30px 9px 10px;
+  color: var(--white);
+  background: #18181b;
+}
+#game-time { margin-left: auto; color: var(--muted); font-size: 13px; }
+.game-start, .request-form button {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 18px;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.game-start:disabled { opacity: .65; cursor: default; }
+.game-area {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,90,54,.12), transparent 28%),
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(255,255,255,.025) 60px),
+    #0b0b0d;
+}
+.game-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #71717a;
+  text-align: center;
+  pointer-events: none;
+}
+.beat {
+  display: none;
+  width: 60px;
+  height: 60px;
+  position: absolute;
+  left: calc(50% - 30px);
+  top: calc(50% - 30px);
+  border: 2px solid rgba(255,255,255,.5);
+  border-radius: 50%;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 10px 35px rgba(255,90,54,.38);
+  font-size: 24px;
+  cursor: pointer;
+  transition: left .12s linear, top .12s linear, transform .12s linear;
+}
+.beat.active { display: grid; place-items: center; }
+
+.request-section {
+  max-width: 1180px;
+  margin: 0 auto 90px;
+  padding: 72px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  border-top: 1px solid #27272a;
+  scroll-margin-top: 20px;
+}
+.request-copy h2 { margin: 0 0 18px; font-family: "Manrope", sans-serif; font-size: 52px; letter-spacing: -2px; }
+.request-copy > p:last-child { max-width: 470px; color: var(--muted); line-height: 1.7; }
+.request-form {
+  display: grid;
+  gap: 14px;
+  border: 1px solid #27272a;
+  border-radius: 16px;
+  padding: 22px;
+  background: #101012;
+}
+.request-form label { display: grid; gap: 7px; color: #d4d4d8; font-size: 13px; font-weight: 700; }
+.request-form label span { color: var(--muted); font-weight: 400; }
+.request-form input, .request-form textarea {
+  width: 100%;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--white);
+  background: #18181b;
+  font: inherit;
+  resize: vertical;
+}
+.request-form button { justify-self: start; margin-top: 4px; }
+
 @media (max-width: 800px) {
-  .nav nav a:not(.nav-contact) { display: none; }
+  .nav nav { gap: 12px; }
+  .nav nav a[href="#about"],
+  .nav nav a[href="#videos"] { display: none; }
   .hero {
     grid-template-columns: 1fr;
     padding-top: 30px;
@@ -338,6 +463,11 @@ footer > a:last-child { justify-self: end; color: var(--muted); text-decoration:
   .record::after { width: 260px; height: 260px; }
   .video-grid { grid-template-columns: 1fr; gap: 28px; }
   .video-card .video-thumb { aspect-ratio: 16 / 9; }
+  .game-section h2, .request-copy h2 { font-size: 42px; }
+  .game-toolbar { flex-wrap: wrap; }
+  #game-time { margin-left: 0; }
+  .game-area { height: 330px; }
+  .request-section { grid-template-columns: 1fr; gap: 28px; }
   footer { grid-template-columns: 1fr; gap: 18px; text-align: center; }
   footer .brand, footer > a:last-child { justify-self: center; }
 }

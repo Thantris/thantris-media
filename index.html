@@ -17,6 +17,8 @@
       </a>
       <nav aria-label="Hauptnavigation">
         <a href="#videos">Videos</a>
+        <a href="#game">Spiel</a>
+        <a href="#music-request">Musikwunsch</a>
         <a href="#about">Über uns</a>
         <a class="nav-contact" href="mailto:partyzuhause67@gmail.com">Kontakt</a>
       </nav>
@@ -85,6 +87,62 @@
             </div>
           </article>
         </div>
+      </section>
+
+      <section class="game-section" id="game">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Thantris Beat Game</p>
+            <h2>Punkte sammeln</h2>
+          </div>
+          <div class="score-board">
+            <span>Punkte</span>
+            <strong id="game-score">0</strong>
+            <span class="best-score">Best: <strong id="best-score">0</strong></span>
+          </div>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-toolbar">
+            <label>
+              Level
+              <select id="game-level">
+                <option value="easy">Leicht</option>
+                <option value="medium" selected>Normal</option>
+                <option value="hard">Schwer</option>
+              </select>
+            </label>
+            <span id="game-time">30 Sek.</span>
+            <button class="game-start" id="game-start" type="button">Spiel starten</button>
+          </div>
+          <div class="game-area" id="game-area" aria-label="Spielbereich">
+            <p class="game-intro">Tippe die Beats, bevor sie verschwinden.</p>
+            <button class="beat" id="beat" type="button" aria-label="Beat treffen">♪</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="request-section" id="music-request">
+        <div class="request-copy">
+          <p class="eyebrow">Musik für alle</p>
+          <h2>Musikwunsch senden</h2>
+          <p>Sag uns deinen Lieblingssong. Der Wunsch wird direkt per E-Mail an Thantris Media geschickt.</p>
+        </div>
+        <form class="request-form" id="request-form">
+          <label>
+            Dein Name
+            <input type="text" name="name" placeholder="Name" required />
+          </label>
+          <label>
+            Song oder Interpret
+            <input type="text" name="song" placeholder="Songname - Interpret" required />
+          </label>
+          <label>
+            Nachricht <span>(optional)</span>
+            <textarea name="message" rows="3" placeholder="Wann soll der Wunsch gespielt werden?"></textarea>
+          </label>
+          <button type="submit">Wunsch einsenden</button>
+        </form>
       </section>
 
       <section class="about" id="about">
